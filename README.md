@@ -4,7 +4,7 @@ A small loan EMI calculator built with React and Vite.
 
 **Live demo:** _add link here_
 
-![EMI calculator screenshot](docs/screenshot.png)
+![EMI calculator screenshot](docs/screenshot.jpg)
 
 ## Features
 
