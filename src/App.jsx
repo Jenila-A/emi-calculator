@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { calculateEmi } from "./emi";
+import { validate } from "./validate";
 import "./App.css";
 
 const inr = new Intl.NumberFormat("en-IN", {
@@ -8,41 +9,28 @@ const inr = new Intl.NumberFormat("en-IN", {
   maximumFractionDigits: 2,
 });
 
-function validate({ amount, rate, tenure, unit }) {
-  const errors = {};
-  const a = Number(amount);
-  const r = Number(rate);
-  const t = Number(tenure);
-  const months = unit === "years" ? t * 12 : t;
-
-  if (amount.trim() === "") errors.amount = "Enter the loan amount.";
-  else if (!Number.isFinite(a) || a <= 0) errors.amount = "Amount must be greater than 0.";
-  else if (a > 100000000) errors.amount = "Amount can't exceed ₹10,00,00,000.";
-
-  if (rate.trim() === "") errors.rate = "Enter the interest rate.";
-  else if (!Number.isFinite(r) || r < 0) errors.rate = "Rate can't be negative.";
-  else if (r > 50) errors.rate = "Rate can't exceed 50% per year.";
-
-  if (tenure.trim() === "") errors.tenure = "Enter the tenure.";
-  else if (!Number.isFinite(t) || t <= 0) errors.tenure = "Tenure must be greater than 0.";
-  else if (!Number.isInteger(months)) errors.tenure = "Tenure must be a whole number of months.";
-  else if (months > 360) errors.tenure = "Tenure can't exceed 30 years (360 months).";
-
-  return errors;
-}
+const initialForm = { amount: "", rate: "", tenure: "", unit: "years" };
 
 export default function App() {
-  const [form, setForm] = useState({ amount: "", rate: "", tenure: "", unit: "years" });
+  const [form, setForm] = useState(initialForm);
   const [touched, setTouched] = useState({});
 
   const errors = validate(form);
   const isValid = Object.keys(errors).length === 0;
 
   const months = form.unit === "years" ? Number(form.tenure) * 12 : Number(form.tenure);
-  const result = isValid ? calculateEmi(Number(form.amount), Number(form.rate), months) : null;
+  const principal = Number(form.amount);
+  const result = isValid ? calculateEmi(principal, Number(form.rate), months) : null;
+
+  const principalPct = result ? (principal / result.totalPayment) * 100 : 0;
+  const interestPct = 100 - principalPct;
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
   const handleBlur = (e) => setTouched({ ...touched, [e.target.name]: true });
+  const handleReset = () => {
+    setForm(initialForm);
+    setTouched({});
+  };
 
   const field = (name, label, props = {}) => (
     <div className="field">
@@ -92,6 +80,10 @@ export default function App() {
         {touched.tenure && errors.tenure && <p className="error">{errors.tenure}</p>}
       </div>
 
+      <button type="button" className="reset" onClick={handleReset}>
+        Reset
+      </button>
+
       {result && (
         <section className="result" aria-live="polite">
           <div>
@@ -105,6 +97,19 @@ export default function App() {
           <div>
             <span>Total payment</span>
             <strong>{inr.format(result.totalPayment)}</strong>
+          </div>
+
+          <div
+            className="bar"
+            role="img"
+            aria-label={`Principal ${principalPct.toFixed(1)} percent, interest ${interestPct.toFixed(1)} percent`}
+          >
+            <div className="bar-principal" style={{ width: `${principalPct}%` }} />
+            <div className="bar-interest" style={{ width: `${interestPct}%` }} />
+          </div>
+          <div className="legend">
+            <span><i className="dot principal" /> Principal {principalPct.toFixed(1)}%</span>
+            <span><i className="dot interest" /> Interest {interestPct.toFixed(1)}%</span>
           </div>
         </section>
       )}

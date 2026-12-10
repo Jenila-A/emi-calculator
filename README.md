@@ -4,6 +4,8 @@ A small loan EMI calculator built with React and Vite.
 
 **Live demo:** _add link here_
 
+![EMI calculator screenshot](docs/screenshot.png)
+
 ## Features
 
 - Inputs: loan amount, annual interest rate, tenure (in years or months)
@@ -12,6 +14,8 @@ A small loan EMI calculator built with React and Vite.
 - Handles the 0% interest case
 - Amounts formatted in Indian rupees (₹, en-IN grouping)
 - Responsive layout
+- Principal vs interest breakdown bar
+- Reset button
 
 ## How it works
 
@@ -53,8 +57,10 @@ Tests (Vitest) cover a normal loan, the 0% case, total payment consistency and a
 
 ```
 src/
-  emi.js        calculation function
-  emi.test.js   unit tests
-  App.jsx       form, validation and results
-  App.css       styling
+  emi.js            calculation function
+  emi.test.js       unit tests
+  App.jsx           form, validation and results
+  App.css           styling
+  validate.js       input validation rules
+  validate.test.js  validation tests
 ```

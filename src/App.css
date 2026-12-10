@@ -30,3 +30,40 @@ input[aria-invalid="true"] { border-color: #dc2626; }
 .result div { display: flex; justify-content: space-between; padding: 0.35rem 0; }
 .result strong { font-size: 1.05rem; }
 .result div:first-child strong { font-size: 1.3rem; color: #4338ca; }
+
+.reset {
+  width: 100%;
+  padding: 0.6rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.reset:hover { background: #f3f4f6; }
+
+.result .bar {
+  display: flex;
+  height: 14px;
+  margin-top: 0.75rem;
+  border-radius: 7px;
+  overflow: hidden;
+  padding: 0;
+}
+.bar-principal { background: #4338ca; }
+.bar-interest { background: #f59e0b; }
+.result .legend {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  padding-top: 0.5rem;
+}
+.dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 0.3rem;
+}
+.dot.principal { background: #4338ca; }
+.dot.interest { background: #f59e0b; }
