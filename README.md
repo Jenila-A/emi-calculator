@@ -2,7 +2,7 @@
 
 A small loan EMI calculator built with React and Vite.
 
-**Live demo:** _add link here_
+**Live demo:** https://emi-calculator-roan.vercel.app/
 
 ![EMI calculator screenshot](docs/screenshot.jpg)
 
